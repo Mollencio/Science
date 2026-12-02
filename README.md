@@ -12,6 +12,7 @@
 | `CLAUDE.md` | правила автора и порядок работы координатора (загружается в каждый сеанс Claude Code) |
 | `.claude/agents/` | описания агентов |
 | `docs/knowledge_base.md` (.docx) | сводка накопленных знаний для разработки методического подхода |
+| `docs/methodology/` | методика расчёта по формам OP-8: нисходящий расчёт по сводной форме МО и восходящая верификация по формам видов ВС и организаций |
 | `docs/style_guide.md` | словарь терминов, официальные названия, правила оформления |
 | `docs/sources_registry.md` | реестр первоисточников с адресами и ключевыми страницами |
 | `sources/` | первоисточники (крупные PDF — по ссылкам из реестра) |
@@ -44,6 +45,8 @@ python3 -I tools/annotate_pdf.py spec.json                          # снимо
 python3 -I tools/audit_numbers.py article.md evidence.md            # все ли числа статьи подтверждены
 python3 -I tools/build_docx.py article.md article.docx --pdf        # сборка Word (Times New Roman) и PDF для проверки
 python3 -I tools/civcalc.py demo                                    # формулы методики: факторный анализ 2017–2025
+python3 -I tools/op8_check.py identities data/op8/dod_summary_fy2025.csv   # тождества формы OP-8
+python3 -I tools/op8_check.py rollup components.csv summary.csv --summary-org DoD   # сумма форм организаций = сводная форма
 ```
 
 Зависимости: pandoc, LibreOffice, poppler-utils (pdftotext, pdftoppm), Python 3 с Pillow
