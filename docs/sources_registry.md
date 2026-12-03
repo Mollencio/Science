@@ -20,3 +20,18 @@
 | 12 | Alternative Plans for Pay Increases: DCPD-202400737 (30.08.2024); H. Doc. 119-87 (2025); H. Doc. 119-189 (26.08.2026); EO 14113, 14132, 14368 (Adjustments of Certain Rates of Pay) | https://www.govinfo.gov/ | повышение окладов 2025 (1,7 + 0,3 %), 2026 (1,0 %), 2027 (0 %) | |
 | 13 | United Nations Report on Military Expenditures, USA, FY 2015; Defence Expenditure of NATO Countries (2014–2025) | https://milex-reporting.unoda.org/en/states/USA/2015; https://www.nato.int/ | строки «Гражданский персонал» (ООН 1.4; НАТО 1.2) | |
 | 14 | P.L. 119-75 (Consolidated Appropriations Act, 2026), P.L. 119-60 (NDAA FY 2026), P.L. 119-37 (Continuing Appropriations…, 2026) | https://www.govinfo.gov/app/collection/plaw | разделы бюджета МО; численность военнослужащих на конец года (ст. 401); приостановка сокращений штатов | |
+
+## Доступность из облачной среды и адреса книг на 2027 фин. г. (проверено 03.12.2026)
+
+Сайты МО и видов ВС блокируют автоматическую загрузку на стороне сайта (защита Akamai /
+брандмауэр), обходить её нельзя — книги скачиваются автором в браузере и загружаются в сеанс.
+
+| Сайт | Состояние | Книги и адреса |
+|:--|:--|:--|
+| comptroller.war.gov | 403 Access Denied (Akamai) | O&M Overview; O&M Defense-Wide Vol. I, Vol. II (Data Book — формы OP-8 агентств); Defense Health Program Vol. I; Defense-Wide Working Capital Fund — раздел Budget Materials, FY 2027 |
+| asafm.army.mil | 403 Access Denied | O&M Army Vol. I; O&M Army Reserve Vol. I; O&M Army National Guard Vol. I; Army Working Capital Fund |
+| secnav.navy.mil | брандмауэр «Request Rejected» (ответ 200 с HTML-заглушкой) | https://www.secnav.navy.mil/fmc/fmb/Documents/27pres/OMN_Book.pdf; .../27pres/OMN_Vol2_Book.pdf (Data Book, вероятно с OP-8); .../27pres/OMNR_Book.pdf; по образцу прежних лет — .../27pres/OMMC_Book.pdf, .../27pres/OMMCR_Book.pdf, .../27pres/NWCF_Book.pdf; страница выпуска https://www.secnav.navy.mil/fmc/fmb/Pages/Fiscal-Year-2027.aspx |
+| af.mil | 403 Access Denied (Akamai) | https://www.af.mil/Portals/1/documents/Secretariat%20of%20the%20AF/SAF-FM/Budget%20-%202027/Budget%20docs/FY27%20Air%20Force%20%20Working%20Capital%20Fund.pdf (каталог Budget - 2027/Budget docs) |
+| saffm.hq.af.mil | ошибка TLS / 503 | книги O&M Air Force Vol. I, O&M Space Force Vol. I, O&M Air Force Reserve, O&M Air National Guard — имена файлов на 2027 фин. г. не найдены; образец прошлого выпуска: https://www.saffm.hq.af.mil/Portals/84/documents/FY26/FY26%20Space%20Force%20Operations%20and%20Maintenance%20Vol%20I.pdf |
+| govinfo.gov, whitehouse.gov | доступны | «Приложение к бюджету», «Исторические таблицы», циркуляр A-11 |
+| api.usaspending.gov | доступен | File B, данные об исполнении бюджета |
