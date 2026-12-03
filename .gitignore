@@ -6,3 +6,4 @@ __pycache__/
 
 # первоисточники в PDF не коммитим (ссылки — в docs/sources_registry.md)
 sources/**/*.pdf
+sources/usaspending/raw/
