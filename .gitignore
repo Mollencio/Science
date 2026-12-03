@@ -3,3 +3,6 @@ __pycache__/
 ~$*.docx
 .~lock*
 *.tmp
+
+# первоисточники в PDF не коммитим (ссылки — в docs/sources_registry.md)
+sources/**/*.pdf
