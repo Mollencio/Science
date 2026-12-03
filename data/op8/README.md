@@ -15,3 +15,10 @@ o = h / d; p = j / d.
 агент `data-extractor` при следующем обращении к документу. Формы OP-8 видов ВС и
 организаций добавляются сюда файлами `components_fy<год>.csv` в том же формате
 (столбец `org`: Army / OMA, Navy / OMN, Air Force / OMAF, Defense-Wide / DLA и т. д.).
+
+Шаблон для форм организаций — `components_template.csv` (столбцы как у сводной формы плюс
+`service` — Army / Navy / Air Force / Defense-Wide, `appropriation` — OMA, OMAR, OMNG, OMN,
+OMMC, OMNR, OMMCR, OMAF, OMSF, OMAFR, OMANG, OMDW, DHP, WCF и т. п.). Файлы по видам ВС:
+`components_fy2025_<service>.csv`; объединение и сверка со сводной формой —
+`tools/op8_check.py rollup`.
+
