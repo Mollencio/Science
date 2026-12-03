@@ -66,6 +66,40 @@ rows = [
     ("P21", "отклонение оценки 2027 от запроса, %", "P20 / 113,5 − 1", (a27 / 1e6 / 113.5 - 1) * 100,
      r((a27 / 1e6 / 113.5 - 1) * 100), "запрос — форма OP-8, база знаний, табл. 8.3"),
 ]
+# Разложение разницы стоимости содержания: оценка по формуле (10) против формы OP-8 (оценка 2026, запрос 2027).
+# Значения формы OP-8 на 2026/2027 фин. гг. — округлённые, база знаний v1.1, табл. 8.3 (o, k_пер, k_соц).
+OP8_PLAN = {"2026": (105.7, 0.063, 0.389, 1 + g26 / 100), "2027": (107.4, 0.072, 0.382, (1 + g26 / 100) * (1 + g27 / 100))}
+SRC_PLAN = "docs/knowledge_base_v1.1.md, табл. 8.3 (округлённые o, k_пер, k_соц формы OP-8)"
+n = 22
+for yr, (o_p, kp_p, ks_p, mult) in OP8_PLAN.items():
+    o_e = c25["o"] * mult
+    c_e, c_p = o_e * (1 + c25["k_var"] + c25["k_ben"]), o_p * (1 + kp_p + ks_p)
+    parts = [("оклад", (o_e - o_p) * (1 + kp_p + ks_p)), ("переменные выплаты", o_e * (c25["k_var"] - kp_p)),
+             ("социальные выплаты", o_e * (c25["k_ben"] - ks_p))]
+    rows.append((f"P{n}", f"разница c: оценка {yr} против формы OP-8, тыс. долл.", "c_оц − c_OP-8", c_e - c_p, r(c_e - c_p), SRC_PLAN))
+    n += 1
+    for name, v in parts:
+        rows.append((f"P{n}", f"  в т. ч. {name}, доля, %", "вклад / разница c", v / (c_e - c_p) * 100,
+                     r(v / (c_e - c_p) * 100), "разложение по факторам: Δo(1 + k_пер,OP-8 + k_соц,OP-8) + o_оц Δk_пер + o_оц Δk_соц"))
+        n += 1
+
+# Разложение превышения прямых обязательств File B над формой OP-8 (T1 D): охват и вид финансирования
+F_VS = os.path.join(ROOT, "data", "reconciliation", "fileb_vs_appendix_op8_fy2025_v1.1.csv")
+VS = {x["id"]: x for x in csv.DictReader(open(F_VS, encoding="utf-8"))}
+SUMM = {(x["row"], x["funding"]): x for x in csv.DictReader(open(OP8, encoding="utf-8"))}
+t1d = float(SUMM[("T1", "D")]["k_comp_benefits"]) / 1e3          # млн долл.
+t2 = float(SUMM[("T2", "T")]["k_comp_benefits"]) / 1e3
+c118 = float(VS["B0.cls.11.8"]["A_значение"])
+deca = float(VS["B2.acc.097-4930.004"]["A_значение"])
+rows.append((f"P{n}", "превышение File B D над T1 D за счёт охвата (верхняя граница), п. п.",
+             "(k(T2) + класс 11.8) / k(T1, D) × 100", (t2 + c118) / t1d * 100, r((t2 + c118) / t1d * 100),
+             f"{os.path.relpath(OP8, ROOT)} (T2, T1 D); {os.path.relpath(F_VS, ROOT)}, B0.cls.11.8"))
+n += 1
+rows.append((f"P{n}", "то же за счёт прямых обязательств Агентства продовольственных магазинов, п. п.",
+             "A^D(097-4930.004) / k(T1, D) × 100", deca / t1d * 100, r(deca / t1d * 100),
+             f"{os.path.relpath(F_VS, ROOT)}, B2.acc.097-4930.004; {os.path.relpath(OP8, ROOT)} (T1 D)"))
+n += 1
+
 with open(OUT, "w", encoding="utf-8", newline="") as f:
     w = csv.writer(f)
     w.writerow(["id", "показатель", "формула", "значение_точно", "значение_для_текста", "источник"])
