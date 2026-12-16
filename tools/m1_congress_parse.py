@@ -12,11 +12,12 @@ Sources (read only; run with python3 -I):
 Words are read with pdfplumber; a value belongs to the column whose right edge is nearest to the right edge of the
 number (columns: H. Rept. - three right-most clusters of number edges on the page; JES - right edges of the header
 words Mandatory / Request / Bill). OCR fragments of one number inside one column ("1 , 494,342") are joined.
-Corrections of the OCR text layer are listed in JES_FIX (each one checked against the page image) and are reported in
+Corrections of the OCR text layer are listed in JES_TITLE_FIX (each one checked against the page image) and are reported in
 the `note` column. Nothing is rounded.
 
 Writes (in --outdir):
   m1_elements_fy2027_request_hrpt119-715.csv, m1_elements_fy2026_enacted_jes.csv  (one row = line x column)
+  m1_end_strength_hrpt_jes.csv  (end strength tables), m1_text_quotes_hrpt_jes.csv  (pay raise etc., verbatim)
   m1_checks.csv  (arithmetic and cross-document checks)
 """
 import argparse
@@ -61,9 +62,6 @@ JES_PRINTED = {22: "22", 23: "22a", 24: "23", 25: "24", 26: "25", 27: "25a", 28:
                31: "26b", 32: "27", 33: "27a", 34: "27b", 35: "28", 36: "28a", 37: "28b", 38: "29", 39: "29a",
                40: "29b", 41: "30", 42: "30a", 43: "31", 44: "31a", 45: "32", 46: "32a", 47: "33", 48: "33a",
                49: "34", 50: "34a", 51: "35", 52: "35a"}
-SRPT_PAGES = {0: [26, 27], 1: [27, 28, 29], 2: [29, 30, 31], 3: [31, 32], 4: [33, 34], 5: [34, 35], 6: [35, 36],
-              7: [36, 37], 8: [37, 38], 9: [38, 39], 10: [39, 40]}
-
 # Budget activities (headings are printed only in S. Rept. 119-52; H. Rept. 119-715 and the JES print no headings and
 # no subtotals). Mapping by M-1 line number, verified against S. Rept. 119-52 headings (check `ba_mapping_srpt`).
 BA_ACTIVE = [
@@ -94,6 +92,19 @@ def jes_fix_title(t):
 # are reported in `note`; explicit value corrections (none needed if empty) go here: (page, line, column) -> value
 JES_VALUE_FIX = {}
 
+# peculiarities of the source documents (checked on the page image; recorded, not corrected):
+# (doc, file page, title, column or None) -> note
+SOURCE_NOTES = {
+    ("jes", 40, "TOTAL, MILITARY PERSONNEL, SPACE FORCE", "Budget Request"):
+        "ошибка источника: 1 496 608 + 38 000 + 43 000 = 1 577 608 ≠ 1 577 151 (−457); сводная таблица JES "
+        "(с. 23, Grand Total TRICARE, Budget Request 12 850 165) согласуется с 1 577 151; в S. Rept. 119-52 "
+        "(с. 34) запрос КС с начислениями — 1 577 608 (38 000 + 43 000)",
+    ("jes", 52, "TOTAL, TITLE I, NATIONAL GUARD PERSONNEL, AIR", None):
+        "так напечатано (слово FORCE в строке итога отсутствует)",
+    ("jes", 50, "Program increase - irregular warfare training excercises", None):
+        "так напечатано («excercises»); знак «\\» в OCR-слое — помарка скана, в название не включён",
+    ("jes", 37, "Other", None): "так напечатано (строчными буквами)",
+}
 MINUS = "ØÐ¥−–\\-"
 NUMTOK = re.compile(r"^[" + MINUS + r"+.,•'`]*\d[\d,. ]*$|^[.,•]$|^[" + MINUS + r"]$")
 
@@ -347,6 +358,8 @@ def build_rows(doc, tables, pdf, file_label):
             if rt == "m1_line":
                 notes.append("подстатья в таблице не напечатана; отнесена по номеру строки M-1 (рубрики ACTIVITY "
                              "1–6 S. Rept. 119-52, 2026 фин. г.)")
+            if rt == "health_care_contribution" and doc == "jes":
+                notes.append("в столбце Final Bill — округлено до млн долл. (так напечатано)")
             if rt == "adjustment_detail":
                 notes.append(f"детализация к {'строке M-1 ' + parent if parent and parent != 'UNDISTRIBUTED' else 'нераспределённой корректировке'}")
             if doc == "hrpt":
@@ -363,12 +376,17 @@ def build_rows(doc, tables, pdf, file_label):
                 n2 = list(notes)
                 if art:
                     n2.append(art)
+                if doc == "hrpt" and raw[:1] in "ØÐ¥":
+                    n2.append(f"знак минус в текстовом слое GPO — глиф «{raw[0]}»; на изображении страницы — «−»")
                 fix = JES_VALUE_FIX.get((r["page"], r["m1"] or title, col)) if doc == "jes" else None
                 if fix is not None:
                     n2.append(f"OCR: «{raw}»; исправлено по изображению страницы на {fix}")
                     v = fix
                 if doc == "jes" and col == "Budget Request" and "Budget" not in hdr:
                     n2.append("шапка столбца на странице — «Request»")
+                for (sd, sp, st, sc), sn in SOURCE_NOTES.items():
+                    if sd == doc and sp == r["page"] and st == title and sc in (None, col):
+                        n2.append(sn)
                 if doc == "hrpt":
                     year, status = "2027", {"Budget Request": "запрос", "Committee Recommended":
                                             "рекомендация комитета", "Change from Request": "разница"}[col]
@@ -490,10 +508,6 @@ def parse_recap(doc):
     return out, fn, pno
 
 
-def D(x):
-    return x if isinstance(x, int) else None
-
-
 def run_checks(doc, rows, srpt, apx_text):
     """Arithmetic checks on the long rows of one document."""
     chk = []
@@ -581,6 +595,9 @@ def run_checks(doc, rows, srpt, apx_text):
                     add(acc, "8_подстатья_по_номеру_строки_=_рубрика_S._Rept.", f"строка {m1} {title}",
                         1 if s_line and s_line[0] == mine else 0, 1,
                         f"рубрика S. Rept.: {s_line[0] if s_line else '—'}; по номеру строки: {mine}")
+                n_j = len([1 for k in line_vals if k[1] != "300"])
+                add(acc, "7a_число_строк_M-1:_JES_=_S._Rept.", "Budget Request", n_j, len([k for k in sr["lines"] if k != "300"]),
+                    "число строк M-1 (без 300) в JES = в S. Rept. 119-52")
                 for ba, (tv, pg) in sorted(sr["ba_total"].items()):
                     mine = sum(r["значение_тыс_долл"] for r in rs if r["тип_строки"] == "m1_line" and
                                r["столбец"] == "Budget Request" and r["подстатья"].startswith(ba + " "))
@@ -889,6 +906,32 @@ def main():
     write_csv(os.path.join(a.outdir, "m1_text_quotes_hrpt_jes.csv"), qs,
               ["документ", "файл", "стр_файла", "стр_печатная", "цитата", "содержание", "note"])
     print(f"m1_text_quotes_hrpt_jes.csv: {len(qs)} rows")
+    # printed page numbers of H. Rept. (= file page - 8)
+    hp = res["hrpt"][0]
+    for pno in [14, 27, 28, 29] + [p for ps in HRPT_PAGES.values() for p in ps]:
+        pp = printed_page_hrpt(hp, pno)
+        allchk.append({"документ": "H. Rept. 119-715", "счёт": "", "проверка": "20_печатная_страница_=_файл_−_8",
+                       "столбец": f"с. файла {pno}", "левая_часть": int(pp) if pp else "", "правая_часть": pno - 8,
+                       "разница": (int(pp) - (pno - 8)) if pp else "", "ok": int(bool(pp) and int(pp) == pno - 8),
+                       "формула": "номер в колонтитуле (или «(N)» внизу титульной страницы раздела)", "note": ""})
+    # amounts in the text = totals of the recapitulation tables
+    for doc, q, rk in (("hrpt", qs[0], "TOTAL, MILITARY PERSONNEL"), ("jes", qs[2], "GRAND TOTAL, MILITARY PERSONNEL")):
+        m = re.search(r"\$([\d,]+)", q["цитата"])
+        rec = parse_recap(doc)[0]
+        tv = int(m.group(1).replace(",", "")) // 1000 if m else None
+        colk = 1
+        allchk.append({"документ": q["документ"], "счёт": "все 11 счетов",
+                       "проверка": "21_сумма_в_тексте_=_итог_сводной_таблицы", "столбец": "рекомендация / закон",
+                       "левая_часть": tv, "правая_часть": rec[rk][colk], "разница": tv - rec[rk][colk],
+                       "ok": int(tv == rec[rk][colk]), "формула": f"текст с. {q['стр_файла']} (долл./1000) = «{rk}»",
+                       "note": ""})
+    for c in allchk:
+        if c["ok"] != 1 and "Space Force" in c["счёт"] and c["проверка"].startswith("2_"):
+            c["note"] = ("ошибка источника, проверено по изображению с. 40 (29b): строки 300 — 38 000 и 43 000, "
+                         "итог — 1 577 151")
+        if c["ok"] != 1 and c["проверка"].startswith("14_") and c["документ"].startswith("JES"):
+            c["note"] = ("разница 457 — та же ошибка итога КС (с. 40): итог сводной таблицы согласуется с итогом "
+                         "КС 1 577 151, а не со строками 300")
     write_csv(os.path.join(a.outdir, "m1_checks.csv"), allchk, CHK_FIELDS)
     nok = sum(1 for c in allchk if c["ok"] == 1)
     print(f"m1_checks.csv: {len(allchk)} checks, ok {nok}, failed {len(allchk) - nok}")
