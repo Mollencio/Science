@@ -844,11 +844,11 @@ def template(ws, g=None):
     R["L1"] = r - 1
     for key, nm, note in (
             ("reimb", "LESS REIMBURSABLES — возмещаемые расходы (со знаком минус)", "R; итоговая строка таблицы счёта"),
-            ("undist", "UNDISTRIBUTED ADJUSTMENT — нераспределённая корректировка (пусто или 0, если нет)", "R"),
+            ("undist", "UNDISTRIBUTED ADJUSTMENT — нераспределённая корректировка (пусто или 0, если нет)", "K"),
             ("t1p", "TOTAL, TITLE I — итог раздела I (для контроля К1)", "контроль"),
-            ("hc_оф", "300 HEALTH CARE CONTRIBUTION—OFFICERS — начисления TRICARE, офицеры", "k_отч, офицеры (после итога раздела I)"),
+            ("hc_оф", "300 HEALTH CARE CONTRIBUTION—OFFICERS — начисления TRICARE, офицеры", "τ, офицеры (после итога раздела I)"),
             ("hc_рс", "300 HEALTH CARE CONTRIBUTION—ENLISTED — начисления TRICARE, рядовой и сержантский состав",
-             "k_отч, рядовой и сержантский состав"),
+             "τ, рядовой и сержантский состав"),
             ("totp", "TOTAL, MILITARY PERSONNEL — итог счёта с начислениями TRICARE (для контроля К2)", "контроль; последняя строка")):
         R[key] = r
         put(ws, r, 1, "—", center=True)
