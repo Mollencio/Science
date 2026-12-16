@@ -120,8 +120,8 @@ def parse_num(raw):
     return (-v if neg else v), "; ".join(note)
 
 
-def words_of(page):
-    ws = page.extract_words(x_tolerance=1.5, y_tolerance=2, extra_attrs=["upright", "size"])
+def words_of(page, xtol=1.5):
+    ws = page.extract_words(x_tolerance=xtol, y_tolerance=2, extra_attrs=["upright", "size"])
     return [w for w in ws if w.get("upright", True)]
 
 
@@ -163,14 +163,15 @@ class Table:
         pending = []
         for pno in pages:
             page = pdf.pages[pno - 1]
-            ws = words_of(page)
+            ws = words_of(page, 3.0 if doc == "jes" else 1.5)
             ytol = 2.6 if doc in ("hrpt", "srpt") else 4.0
             lines = group_lines(ws, ytol)
             # header line
             hdr_i = None
             for i, ln in enumerate(lines):
                 texts = [w["text"] for w in ln["w"]]
-                if any(t in ("M–1", "M-1", "M01", "Line") for t in texts[:2]) and ln["w"][0]["x0"] < 170:
+                lead = "".join(texts[:3])
+                if lead.startswith(("M–1", "M-1", "M01", "Line")) and ln["w"][0]["x0"] < 170:
                     hdr_i = i
                     break
             if hdr_i is None:
@@ -229,6 +230,8 @@ class Table:
                         if re.fullmatch(r"\.{3,}|\.+", t):
                             continue
                         title_tok.append(w)
+                # stray OCR marks (a lone backslash on JES p. 50) are not part of the printed text
+                title_tok = [w for w in title_tok if w["text"] not in ("\\", "|")]
                 title = " ".join(w["text"] for w in title_tok).strip()
                 title = re.sub(r"\s*\.{2,}\s*", " ", title).strip()
                 vals = {}
