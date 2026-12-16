@@ -131,12 +131,13 @@ ROWS = [
     R_("21", "то же, {t2} фин. г. (запрос)", U_MLRD, "[3]", ids="В1.{s}.2027.TOT", scale=K, xl="P2"),
     R_("21.1", "Изменение к стр. 20", U_PCT, "стр. 21 / стр. 20", ids="В5.{s}.2027_cmp", xl="dP2"),
     R_("", "**Оценка по формуле (8)**", "", "", "sec"),
-    R_("21.2", "{t1} фин. г.: база — «Приложение к бюджету» (стр. 19.2 / стр. 2)", U_MLRD, "формула (8)",
-       ids="П8.{s}.2026.а", scale=K, xl="A8a1"),
-    R_("21.3", "{t2} фин. г.: та же база", U_MLRD, "формула (8)", ids="П8.{s}.2027.а", scale=K, xl="A8a2"),
-    R_("21.4", "Справочно: {t1} фин. г., база — стр. 13.1 (File B, действующие счета)", U_MLRD, "формула (8)",
+    R_("21.2", "{t1} фин. г.: база — «Приложение к бюджету» тем же порядком, что план (стр. 19.1 / стр. 2)", U_MLRD,
+       "формула (8), Δk = 0", ids="П8.{s}.2026.а", scale=K, xl="A8a1"),
+    R_("21.3", "{t2} фин. г.: та же база", U_MLRD, "формула (8), Δk = 0", ids="П8.{s}.2027.а", scale=K, xl="A8a2"),
+    R_("21.4", "Справочно: {t1} фин. г., база — стр. 19.2 / стр. 2 (с поправкой E2)", U_MLRD, "формула (8), Δk = 0",
+       ids="П8.{s}.2026.аE|П8.{s}.2026.а", scale=K, xl="A8e1"),
+    R_("21.5", "Справочно: {t1} фин. г., база — стр. 13.1 (File B, действующие счета)", U_MLRD, "формула (8), Δk = 0",
        ids="П8.{s}.2026.б", scale=K, xl="A8b1"),
-    R_("21.5", "Справочно: {t2} фин. г., та же база", U_MLRD, "формула (8)", ids="П8.{s}.2027.б", scale=K, xl="A8b2"),
     R_("", "**Динамика (со второго года заполнения)**", "", "", "sec"),
     R_("22", "Изменение ассигнований к предыдущему году", U_PCT, "стр. 14", "dyn", xl="dyn22"),
     R_("23.1", "в т. ч. за счёт численности", U_MLRD, "формула (6)", "dyn", xl="dyn231"),
@@ -160,7 +161,9 @@ def cell_value(row, s):
     if s in row["skip"]:
         return None
     ids = row["ids"] if isinstance(row["ids"], tuple) else (row["ids"],)
-    vals = [v(i.format(s=s)) for i in ids]
+    # «a|b» — первая существующая строка (П8.<вид>.<год>.аE есть только у видов ВС с поправкой E2; у прочих = .а)
+    ids = [next((x for x in i.format(s=s).split("|") if x in VAL), i.format(s=s).split("|")[-1]) for i in ids]
+    vals = [v(i) for i in ids]
     if all(x is None for x in vals):
         return None
     return sum((x or D(0) for x in vals), D(0)) * row["scale"]
@@ -446,10 +449,10 @@ def build_year(ws, filled):
             "N1": f"{ag('N1', s)}/1000", "N2": f"{ag('N2', s)}/1000", "P0": f"{ag('P0', s)}/1000", "P0E": f"{P0E}/1000",
             "P1": f"{ag('P1', s)}/1000", "dP1": f"({ag('P1', s)}/{P0E}-1)*100", "P2": f"{ag('P2', s)}/1000",
             "dP2": f"({ag('P2', s)}/{ag('P1', s)}-1)*100",
-            "A8a1": f"{ag('N1', s)}*{P0E}/{N}*(1+{p('gfy1')})*(1+{p('dk1')})/1000",
-            "A8a2": f"{ag('N2', s)}*{P0E}/{N}*(1+{p('gfy1')})*(1+{p('gfy2')})*(1+{p('dk1')})*(1+{p('dk2')})/1000",
+            "A8a1": f"{ag('N1', s)}*{ag('P0', s)}/{N}*(1+{p('gfy1')})*(1+{p('dk1')})/1000",
+            "A8a2": f"{ag('N2', s)}*{ag('P0', s)}/{N}*(1+{p('gfy1')})*(1+{p('gfy2')})*(1+{p('dk1')})*(1+{p('dk2')})/1000",
+            "A8e1": f"{ag('N1', s)}*{P0E}/{N}*(1+{p('gfy1')})*(1+{p('dk1')})/1000",
             "A8b1": f"{ag('N1', s)}*({F}-{ag('Fexp', s)})/{N}*(1+{p('gfy1')})*(1+{p('dk1')})/1000",
-            "A8b2": f"{ag('N2', s)}*({F}-{ag('Fexp', s)})/{N}*(1+{p('gfy1')})*(1+{p('gfy2')})*(1+{p('dk1')})*(1+{p('dk2')})/1000",
             "dyn22": f"({F}/{ii('A0', s)}-1)*100", "dyn231": f"({N}-{ii('N0', s)})*{ii('A0', s)}/{ii('N0', s)}/1000",
             "dyn232": f"{N}*({F}/{N}-{ii('A0', s)}/{ii('N0', s)})/1000",
             "op8_T1c": f"{ii('op8_T1c', s)}/1000", "op8_T2c": f"{ii('op8_T2c', s)}/1000", "op8_T3a": f"{ii('op8_T3a', s)}/1000",
@@ -482,7 +485,7 @@ def build_year(ws, filled):
         else:
             put(ws, r, 11, src)
         ids = row["ids"] if isinstance(row["ids"], tuple) else ((row["ids"],) if row["ids"] else ())
-        put(ws, r, 12, " + ".join(ids) if ids else "—")
+        put(ws, r, 12, " + ".join(ids).replace("|", " или ") if ids else "—")
         for s in SERV:
             c = 4 + SERV.index(s)
             if row["kind"] == "dyn":
@@ -502,6 +505,10 @@ def build_year(ws, filled):
                 e = expr(row["xl"], s)
                 put(ws, r, c, f'=IFERROR(IF(({e})=0,"—",ROUND({e},1)),"—")', NF1)
         r += 1
+
+    for rr in TR.values():                      # значения, «—», «Б», «…» — по правому краю
+        for c in range(4, 11):
+            ws.cell(rr, c).alignment = Alignment(horizontal="right", vertical="center")
 
     # ---------------- контроль
     title(ws, CTL_T, "Контроль (К1–К9, К13 — ошибки ввода: все значения должны быть равны 0; К10–К12 — предупреждения: "

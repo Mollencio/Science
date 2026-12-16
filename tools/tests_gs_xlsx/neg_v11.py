@@ -117,9 +117,9 @@ CASES = [
     ("итог военнослужащих (Defense total) введён неверно", e_mil, {"К6"}, ERR),
     ("военнослужащие МП больше ВМС", e_mil_mp, {"К6"}, ERR),
     ("пропущен счёт 097-0100", e_missing, {"К7", "К8", "К9"}, ERR),
-    ("отрицательная численность (021-2020, 1001)", e_neg, {"К7", "К13"}, ERR),
+    ("отрицательная численность (021-2020, 1001; косвенный найм СВ > 10 % — К8)", e_neg, {"К7", "К8", "К13"}, ERR),
     ("дробная численность (021-2020, 1001 + 0,5)", e_frac, {"К13"}, ERR),
-    ("нижняя граница сверки 4 = 150 (предупреждение)", w_range, {"К10", "К11"}, OK),
+    ("нижняя граница сверки 4 = 150 (предупреждение; К10 и К11 растут)", w_range, {"К10", "К11"}, OK),
 ]
 ERR_K = {"К1", "К2", "К3", "К4", "К5", "К6", "К7", "К8", "К9", "К13"}
 BASE_WARN = {"К10", "К11", "К12"}          # в исходных данных 2025 фин. г. предупреждения есть (см. test_v11.py, П1)
@@ -150,14 +150,17 @@ def main():
     def fired(path):
         ws = load_workbook(path, data_only=True)[TPL]
         loc = locate(ws)
-        out = set()
+        out, val = set(), {}
         for k, r in loc["ctl"].items():
             vals = [ws.cell(r, c).value for c in (4, 5, 6)]
+            val[k] = vals
             if any(isinstance(v, (int, float)) and abs(v) > 0.0005 for v in vals):
                 out.add(k)
+        fired.val = val
         return out, ws.cell(loc["res"], 4).value
 
     b_fired, b_res = fired(outs[0])
+    b_val = fired.val
     bad = 0
     ok_base = b_res == OK and b_fired == BASE_WARN
     print(("ОК   " if ok_base else "СБОЙ ") + f"база (шаблон из наборов): итог «{b_res}», ненулевые: {sorted(b_fired)}")
@@ -168,7 +171,12 @@ def main():
         exp_err = exp & ERR_K
         exp_warn = exp - ERR_K
         ok = f_err == exp_err and r == res and exp_warn <= f
-        print(("ОК   " if ok else "СБОЙ ") + f"{name}: итог «{r}», сработали {sorted(f)}; ожидались {sorted(exp)}")
+        grow = ""
+        if res == OK:   # предупреждения: значения должны вырасти относительно базы
+            up = {k: (b_val[k][0], fired.val[k][0]) for k in exp_warn}
+            ok = ok and all(n > b for b, n in up.values())
+            grow = f"; рост {up}"
+        print(("ОК   " if ok else "СБОЙ ") + f"{name}: итог «{r}», сработали {sorted(f)}; ожидались {sorted(exp)}{grow}")
         bad += not ok
     print(f"\nкопии: {work}")
     print("ИТОГ: " + ("все случаи дали ожидаемый результат" if not bad else f"несовпадений: {bad}"))
