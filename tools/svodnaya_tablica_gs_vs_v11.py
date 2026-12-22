@@ -34,12 +34,21 @@ _spec.loader.exec_module(civcalc)
 D = Decimal
 NB = " "
 
-ap = argparse.ArgumentParser(description="Табл. 3 и рабочая книга ред. 1.1")
+ap = argparse.ArgumentParser(description="Табл. 3 и рабочая книга ред. 1.1 / 1.2")
+ap.add_argument("--red", choices=["1.1", "1.2"], default="1.1",
+                help="редакция методики: 1.2 отличается только источниками повышения окладов (письма Президента "
+                     "об альтернативных планах [8] вместо сводки знаний); числа те же")
 ap.add_argument("--calc", default=str(ROOT / "data/reconciliation/po_vidam_vs_fy2025_v1.1.csv"))
 ap.add_argument("--sch", default=str(ROOT / "data/reconciliation/po_vidam_vs_fy2025_v1.1_scheta.csv"))
-ap.add_argument("--out-md", default=str(ROOT / "data/reconciliation/svodnaya_tablica_gs_vs_fy2025_v1.1.md"))
-ap.add_argument("--out-xlsx", default=str(ROOT / "docs/methodology/svodnaya_tablica_gs_po_vidam_vs_v1.1.xlsx"))
+ap.add_argument("--out-md", default=None)
+ap.add_argument("--out-xlsx", default=None)
 A = ap.parse_args()
+RED = A.red
+_sfx = "v1.1" if RED == "1.1" else "v1.2"
+if A.out_md is None:
+    A.out_md = str(ROOT / f"data/reconciliation/svodnaya_tablica_gs_vs_fy2025_{_sfx}.md")
+if A.out_xlsx is None:
+    A.out_xlsx = str(ROOT / f"docs/methodology/svodnaya_tablica_gs_po_vidam_vs_{_sfx}.xlsx")
 
 VAL = {}
 with open(A.calc, encoding="utf-8") as f:
@@ -363,7 +372,7 @@ def build_year(ws, filled):
 
     # ---------------- заголовок и параметры
     ws["A1"] = (f'="Численность и ассигнования на содержание гражданских служащих МО США по видам ВС: факт "&{p("t")}&'
-                f'" фин. г., план "&({p("t")}+1)&" и "&({p("t")}+2)&" фин. гг. (табл. 3 методики, ред. 1.1)"')
+                f'" фин. г., план "&({p("t")}+1)&" и "&({p("t")}+2)&" фин. гг. (табл. 3 методики, ред. {RED})"')
     ws["A1"].font = Font(bold=True, size=12)
     note(ws, 2, "Порядок: (1) указать год t и параметры (жёлтые ячейки); (2) заполнить «Ввод 1» (по видам ВС) и «Ввод 2» "
                 "(по счетам; одна строка — один счёт или подсчёт 097-4930) — числа как в документах: численность в чел., суммы "
@@ -390,6 +399,12 @@ def build_year(ws, filled):
             "g1": "НОБ, табл. 5-12; указ № 14368, Schedule 1 (GS-1/1: 22 360 → 22 584 долл.)", "g2": "НОБ, табл. 5-2 (запрос)",
             "dk1": "формула (8); при отсутствии данных 0", "dk2": "", "lo": "«Методика … OP-8», табл. 6.1", "hi": "то же",
             "gfy1": "формула (8)", "gfy2": "формула (8)", "rate0": "раздел 6, п. 8", "rate1": "", "rate2": ""}
+    if RED == "1.2":
+        PSRC.update({
+            "g0": "альтернативный план на 2025 г. [8] (DCPD-202400737, с. 1): 1,7 + 0,3 = 2,0 %; указ № 14132",
+            "g1": "альтернативный план на 2026 г. [8] (H. Doc. 119-87, с. 3 файла): 1,0 %; указ № 14368, Schedule 1 "
+                  "(GS-1/1: 22 360 → 22 584 долл.)",
+            "g2": "альтернативный план на 2027 г. [8] (H. Doc. 119-189, с. 3 файла): ставки 2026 г. не меняются, 0,0 %"})
     for k in PAR:
         rr = PR[k]
         rowkey(ws, rr, "п:" + k)
@@ -798,6 +813,14 @@ ADDR = [
      "obligations, unexpired accounts»; File B — действующие счета Казначейства", "лист «Счета»",
      "data/appendix/appendix_fy2027_oc_emp_all_lines.csv", "ввод 2, столбцы 99.9 и «все классы»"),
 ]
+if RED == "1.2":
+    _i = next(i for i, r in enumerate(ADDR) if r[0] == "21.2–21.5")
+    ADDR[_i] = ("21.2–21.5", "Повышение окладов g", "письма Президента об альтернативных планах повышения окладов [8]; "
+                "указы Президента № 14132, № 14368; " + NOB, "письмо (5 U.S.C. § 5303(b), § 5304a); Schedule 1 (General "
+                "Schedule) указа; табл. 5-12, 5-2", "повышение с 1 января года",
+                "DCPD-202400737 — с. 1; H. Doc. 119-87 и H. Doc. 119-189 — с. 3 файла; EO 14368 — с. 3 файла (90 FR 60523)",
+                "sources/law/ (DCPD-202400737, HDoc119-87, HDoc119-189); sources/milpers/EO14132…, EO14368…",
+                "параметры g_t, g_{t+1}, g_{t+2}")
 r = 4
 for row in ADDR:
     for j, x in enumerate(row, 1):
