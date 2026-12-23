@@ -1,0 +1,91 @@
+показатель,группа,млн_2025,млн_2026,млн_2027,млрд_2025,млрд_2026,млрд_2027,доля_2025_%,доля_2026_%,доля_2027_%
+BA,Минюст: ФБР,6337,6306,7429,6.3,6.3,7.4,54.1,46.0,51.4
+BA,Минвнутрбез,3216,3345,2805,3.2,3.3,2.8,27.5,24.4,19.4
+BA,Минюст: компенсации пострадавшим от радиации (RECA),360,2177,1885,0.4,2.2,1.9,3.1,15.9,13.0
+BA,Минтранс: MARAD,388,389,703,0.4,0.4,0.7,3.3,2.8,4.9
+BA,Счёт управления разведывательным сообществом,629,629,591,0.6,0.6,0.6,5.4,4.6,4.1
+BA,Фонд пенсий ЦРУ,514,514,514,0.5,0.5,0.5,4.4,3.8,3.6
+BA,Минторг: BIS,117,180,367,0.1,0.2,0.4,1.0,1.3,2.5
+BA,Прочие: National Science Foundation,109,119,109,0.1,0.1,0.1,0.9,0.9,0.8
+BA,Прочие: Other Defense--Civil Programs,31,31,32,0.0,0.0,0.0,0.3,0.2,0.2
+BA,Прочие: Privacy and Civil Liberties Oversight Board,14,14,14,0.0,0.0,0.0,0.1,0.1,0.1
+BA,Прочие: Department of Health and Human Services,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Минюст: прочие счета,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: Social Security Administration,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: Department of Energy,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: Executive Office of the President,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: International Assistance Programs,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Платежи в фонды военных пенсий и медобеспечения (взаимно погашаются),0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,"Прочие: National Commission on Military, National, and Public Service",0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: National Security Commission on Artificial Intelligence,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: National Commission on Military Aviation Safety,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: Defense Manpower Commission,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: Renegotiation Board,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: Military Compensation and Retirement Modernization Commission,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,Прочие: Allowances,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+BA,ИТОГО 054,11715,13704,14449,11.7,13.7,14.4,100.0,100.0,100.0
+BA,"ФБР 015-0200, подфункция 054 Discretionary",6337,6306,7429,,,,,,
+BA,"ФБР 015-0200, подфункция 054 Mandatory",0,0,0,,,,,,
+BA,"ФБР 015-0200, подфункция 751 Discretionary",4325,4303,5071,,,,,,
+BA,"ФБР 015-0200, подфункция 751 Mandatory",418,16,13,,,,,,
+OUT,Минюст: ФБР,7025,6419,7256,7.0,6.4,7.3,62.9,48.6,48.1
+OUT,Минвнутрбез,3351,3370,3107,3.4,3.4,3.1,30.0,25.5,20.6
+OUT,Минюст: компенсации пострадавшим от радиации (RECA),25,2568,1885,0.0,2.6,1.9,0.2,19.5,12.5
+OUT,Минтранс: MARAD,339,327,908,0.3,0.3,0.9,3.0,2.5,6.0
+OUT,Счёт управления разведывательным сообществом,612,614,597,0.6,0.6,0.6,5.5,4.7,4.0
+OUT,Фонд пенсий ЦРУ,514,514,514,0.5,0.5,0.5,4.6,3.9,3.4
+OUT,Прочие: Executive Office of the President,-1000,-940,341,-1.0,-0.9,0.3,-9.0,-7.1,2.3
+OUT,Минторг: BIS,130,173,331,0.1,0.2,0.3,1.2,1.3,2.2
+OUT,Прочие: National Science Foundation,121,94,110,0.1,0.1,0.1,1.1,0.7,0.7
+OUT,Прочие: Other Defense--Civil Programs,33,38,32,0.0,0.0,0.0,0.3,0.3,0.2
+OUT,Прочие: Privacy and Civil Liberties Oversight Board,13,14,14,0.0,0.0,0.0,0.1,0.1,0.1
+OUT,Прочие: Legislative Branch,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: Department of Health and Human Services,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Минюст: прочие счета,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: Social Security Administration,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: Department of Energy,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: General Services Administration,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: International Assistance Programs,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Платежи в фонды военных пенсий и медобеспечения (взаимно погашаются),0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,"Прочие: National Commission on Military, National, and Public Service",0,2,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: National Security Commission on Artificial Intelligence,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: National Commission on Military Aviation Safety,0,1,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: Defense Manpower Commission,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: Renegotiation Board,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: Military Compensation and Retirement Modernization Commission,0,1,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,Прочие: Allowances,0,0,0,0.0,0.0,0.0,0.0,0.0,0.0
+OUT,ИТОГО 054,11163,13195,15095,11.2,13.2,15.1,100.0,100.0,100.0
+OUT,"ФБР 015-0200, подфункция 054 Discretionary",7025,6419,7256,,,,,,
+OUT,"ФБР 015-0200, подфункция 054 Mandatory",0,0,0,,,,,,
+OUT,"ФБР 015-0200, подфункция 751 Discretionary",3714,4065,4793,,,,,,
+OUT,"ФБР 015-0200, подфункция 751 Mandatory",23,242,25,,,,,,
+OUT,"Historical Tables, табл. 3.2, строка 13: 051 Subtotal, Department of Defense-Military, 2025",,,,,,,868426.0,,
+OUT,"Historical Tables, табл. 3.2, строка 13: 051 Subtotal, Department of Defense-Military, 2026",,,,,,,913708.0,,
+OUT,"Historical Tables, табл. 3.2, строка 13: 051 Subtotal, Department of Defense-Military, 2027",,,,,,,1147575.0,,
+OUT,"Historical Tables, табл. 3.2, строка 14: 053 Atomic energy defense activities, 2025",,,,,,,36551.0,,
+OUT,"Historical Tables, табл. 3.2, строка 14: 053 Atomic energy defense activities, 2026",,,,,,,39493.0,,
+OUT,"Historical Tables, табл. 3.2, строка 14: 053 Atomic energy defense activities, 2027",,,,,,,42358.0,,
+OUT,"Historical Tables, табл. 3.2, строка 15: 054 Defense-related activities, 2025",,,,,,,11163.0,,
+OUT,"Historical Tables, табл. 3.2, строка 15: 054 Defense-related activities, 2026",,,,,,,13195.0,,
+OUT,"Historical Tables, табл. 3.2, строка 15: 054 Defense-related activities, 2027",,,,,,,15095.0,,
+OUT,"Historical Tables, табл. 3.2, строка 15, 2025",,,,,,,11163.0,разница с базой: 0.0,
+OUT,"Historical Tables, табл. 3.2, строка 15, 2026",,,,,,,13195.0,разница с базой: 0.0,
+OUT,"Historical Tables, табл. 3.2, строка 15, 2027",,,,,,,15095.0,разница с базой: 0.0,
+OUT,"Historical Tables, табл. 3.2, строка 16: Total, National Defense, 2025",,,,,,,916140.0,,
+OUT,"Historical Tables, табл. 3.2, строка 16: Total, National Defense, 2026",,,,,,,966396.0,,
+OUT,"Historical Tables, табл. 3.2, строка 16: Total, National Defense, 2027",,,,,,,1205028.0,,
+BA,"Historical Tables, табл. 5.1, строка 13: 051 Subtotal, Department of Defense-Military, 2025",,,,,,,1051796.0,,
+BA,"Historical Tables, табл. 5.1, строка 13: 051 Subtotal, Department of Defense-Military, 2026",,,,,,,881750.0,,
+BA,"Historical Tables, табл. 5.1, строка 13: 051 Subtotal, Department of Defense-Military, 2027",,,,,,,1481355.0,,
+BA,"Historical Tables, табл. 5.1, строка 14: 053 Atomic energy defense activities, 2025",,,,,,,40504.0,,
+BA,"Historical Tables, табл. 5.1, строка 14: 053 Atomic energy defense activities, 2026",,,,,,,37808.0,,
+BA,"Historical Tables, табл. 5.1, строка 14: 053 Atomic energy defense activities, 2027",,,,,,,45582.0,,
+BA,"Historical Tables, табл. 5.1, строка 15: 054 Defense-related activities, 2025",,,,,,,11715.0,,
+BA,"Historical Tables, табл. 5.1, строка 15: 054 Defense-related activities, 2026",,,,,,,13704.0,,
+BA,"Historical Tables, табл. 5.1, строка 15: 054 Defense-related activities, 2027",,,,,,,14449.0,,
+BA,"Historical Tables, табл. 5.1, строка 15, 2025",,,,,,,11715.0,разница с базой: 0.0,
+BA,"Historical Tables, табл. 5.1, строка 15, 2026",,,,,,,13704.0,разница с базой: 0.0,
+BA,"Historical Tables, табл. 5.1, строка 15, 2027",,,,,,,14449.0,разница с базой: 0.0,
+BA,"Historical Tables, табл. 5.1, строка 16: Total, National Defense, 2025",,,,,,,1104015.0,,
+BA,"Historical Tables, табл. 5.1, строка 16: Total, National Defense, 2026",,,,,,,933262.0,,
+BA,"Historical Tables, табл. 5.1, строка 16: Total, National Defense, 2027",,,,,,,1541386.0,,
